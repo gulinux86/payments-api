@@ -1,0 +1,27 @@
+# Build, scan and release through the platform (ci-templates' service-release):
+#   pull request  build + scan, nothing pushed
+#   push to main  build + scan + push to ECR apps/payments-api, then a pull request in
+#                 app-gitops pinning the new digest in apps/payments-api/values.yaml
+name: release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: gulinux86/ci-templates/.github/workflows/service-release.yml@0b86a220c2ffd7c72867a7f9ca20acb56c7dd08b
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      app: payments-api
+    secrets:
+      ecr-push-role-arn: ${{ secrets.ECR_PUSH_ROLE_ARN }}
+      gitops-app-client-id: ${{ secrets.GITOPS_APP_CLIENT_ID }}
+      gitops-app-private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}

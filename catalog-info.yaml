@@ -1,0 +1,15 @@
+# The service in the platform's catalog (Backstage).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-api
+  annotations:
+    github.com/project-slug: gulinux86/payments-api
+    argocd/app-name: app-payments-api
+    backstage.io/kubernetes-namespace: app-payments-api
+    # The Kubernetes plugin finds the service's objects by this label (the chart sets it).
+    backstage.io/kubernetes-label-selector: app.kubernetes.io/name=payments-api
+spec:
+  type: service
+  owner: platform
+  lifecycle: experimental
